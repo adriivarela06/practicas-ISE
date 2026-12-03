@@ -17,7 +17,7 @@
   
   <img width="2560" height="1329" alt="Captura desde 2026-09-24 21-42-29" src="https://github.com/user-attachments/assets/0cb120b5-c5b1-4555-a44c-e66168821c81" />
   
----
+  ---
   
   ## Lección 2:
   
@@ -33,7 +33,7 @@
   
   <img width="2557" height="1329" alt="Captura desde 2026-09-24 21-10-25" src="https://github.com/user-attachments/assets/40711117-6f47-4617-8d69-9173c65af537" />
   
----
+  ---
   
   ## Lección 3:
   
@@ -77,6 +77,8 @@
 
   <img width="1920" height="969" alt="Captura desde 2026-10-08 17-15-44" src="https://github.com/user-attachments/assets/4ba4e115-96df-4479-8c20-1518b7867151" />
 
+  ---
+
   ## Lección 2
 
   En esta sesión hemos creado una ```lamp``` tanto en ***Alma*** como en ***Debian***.
@@ -92,6 +94,8 @@
   <img width="1920" height="969" alt="Captura desde 2026-10-15 16-27-57" src="https://github.com/user-attachments/assets/def1b2d3-262f-44e3-982b-336865ee9669" />
 
   <img width="1920" height="969" alt="Captura desde 2026-10-15 16-28-05" src="https://github.com/user-attachments/assets/3773e98b-051b-4cf9-9a36-f2de9ddbc064" />
+
+  ---
 
   ## Lección 3
   
@@ -123,50 +127,50 @@
 
   <img width="2560" height="1329" alt="Captura desde 2026-10-31 18-56-05" src="https://github.com/user-attachments/assets/17c1b991-cfef-4281-bf2c-70ae252e2664" />
 
-  ### Instalación **ZABBIX** ***Debian***
+  ### Instalación **Zabbix** ***Debian***
 
-  Para realizar la instalación del servidor **ZABBIX** y su agente en la máquina ***Debian***, lo que vamos a hacer es seguir todos los pasos que se nos indica en su web, teniendo en cuenta que utilizamos la base de datos mysql(mariadb) y servidor apache:
+  Para realizar la instalación del servidor **Zabbix** y su agente en la máquina ***Debian***, lo que vamos a hacer es seguir todos los pasos que se nos indica en su web, teniendo en cuenta que utilizamos la base de datos mysql(mariadb) y servidor apache:
   
-    wget https://repo.zabbix.com/zabbix/7.4/release/debian/pool/main/z/zabbix-release/zabbix-release_latest_7.4+debian13_all.deb
-    dpkg -i zabbix-release_latest_7.4+debian13_all.deb
+    wget https://repo.Zabbix.com/Zabbix/7.4/release/debian/pool/main/z/Zabbix-release/Zabbix-release_latest_7.4+debian13_all.deb
+    dpkg -i Zabbix-release_latest_7.4+debian13_all.deb
     apt update
     
-    apt install zabbix-server-mysql zabbix-frontend-php zabbix-apache-conf zabbix-sql-scripts zabbix-agent
+    apt install Zabbix-server-mysql Zabbix-frontend-php Zabbix-apache-conf Zabbix-sql-scripts Zabbix-agent
 
     mysql -uroot -p
     password
-    mysql> create database zabbix character set utf8mb4 collate utf8mb4_bin;
-    mysql> create user zabbix@localhost identified by 'password';
-    mysql> grant all privileges on zabbix.* to zabbix@localhost;
+    mysql> create database Zabbix character set utf8mb4 collate utf8mb4_bin;
+    mysql> create user Zabbix@localhost identified by 'password';
+    mysql> grant all privileges on Zabbix.* to Zabbix@localhost;
     mysql> set global log_bin_trust_function_creators = 1;
     mysql> quit;
     
-    zcat /usr/share/zabbix/sql-scripts/mysql/server.sql.gz | mysql --default-character-set=utf8mb4 -uzabbix -p zabbix
+    zcat /usr/share/Zabbix/sql-scripts/mysql/server.sql.gz | mysql --default-character-set=utf8mb4 -uZabbix -p Zabbix
 
     mysql -uroot -p
     password
     mysql> set global log_bin_trust_function_creators = 0;
     mysql> quit;
 
-    Editar archivo /etc/zabbix/zabbix_server.conf:
+    Editar archivo /etc/Zabbix/Zabbix_server.conf:
     DBPassword=practicas,ise
     
     Por último ejecutamos los siguientes comandos:
-    systemctl restart zabbix-server zabbix-agent apache2
-    systemctl enable zabbix-server zabbix-agent apache2
+    systemctl restart Zabbix-server Zabbix-agent apache2
+    systemctl enable Zabbix-server Zabbix-agent apache2
 
   <img width="1722" height="1203" alt="Captura desde 2026-11-01 13-28-15" src="https://github.com/user-attachments/assets/f568bf20-f722-4a81-a1ff-aaa198f36f08" />
   <img width="1722" height="1203" alt="Captura desde 2026-11-01 13-28-29" src="https://github.com/user-attachments/assets/3ce37f90-57c1-486c-a814-36c47cc0faca" />
 
-  Una vez tenemos instalado todo, nos metemos desde nuestro navegador y buscamos ```http://192.168.56.105/zabbix```, la cual es la URL de nuestro servidor **ZABBIX**.
+  Una vez tenemos instalado todo, nos metemos desde nuestro navegador y buscamos ```http://192.168.56.105/Zabbix```, la cual es la URL de nuestro servidor **Zabbix**.
 
   <img width="2560" height="1329" alt="Captura desde 2026-11-01 13-28-58" src="https://github.com/user-attachments/assets/54888cb0-8a9f-4a2b-be88-bc0e52dc3a02" />
   
-  Cuando tengamos ya nuestra web iniciada, iniciamos sesion con las credenciales ```Usuario = Admin``` y ```Constraseña = zabbix```, e inmediatamente cambiamos la contraseña para asegurarnos que nadie entre de una forma maliciosa.
+  Cuando tengamos ya nuestra web iniciada, iniciamos sesion con las credenciales ```Usuario = Admin``` y ```Constraseña = Zabbix```, e inmediatamente cambiamos la contraseña para asegurarnos que nadie entre de una forma maliciosa.
 
-  ### Instalación **ZABBIX** ***Alma***
+  ### Instalación **Zabbix** ***Alma***
 
-  Ahora, en nuestra máquina ***Alma***, únicamente vamos a instalar el agente de **ZABBIX** de nuevo siguiedo los pasos que se nos indican en la web: 
+  Ahora, en nuestra máquina ***Alma***, únicamente vamos a instalar el agente de **Zabbix** de nuevo siguiedo los pasos que se nos indican en la web: 
 
     Comprobamos la versión de Alma que tenemos con:
     cat /etc/redhat-release
@@ -174,31 +178,31 @@
     Editamos el archivo /etc/yum.repos.d/epel.repo y añadimos lo siguiente:
     [epel]
     ...
-    excludepkgs=zabbix*
+    excludepkgs=Zabbix*
 
     Después ejecutamos los siguientes comandos:    
-    rpm -Uvh https://repo.zabbix.com/zabbix/7.4/release/alma/10/noarch/zabbix-release-latest-7.4.el10.noarch.rpm
+    rpm -Uvh https://repo.Zabbix.com/Zabbix/7.4/release/alma/10/noarch/Zabbix-release-latest-7.4.el10.noarch.rpm
     dnf clean all
 
-    dnf install zabbix-agent
+    dnf install Zabbix-agent
 
-    systemctl restart zabbix-agent
-    systemctl enable zabbix-agent
+    systemctl restart Zabbix-agent
+    systemctl enable Zabbix-agent
     
-    Una vez que tenemos ZABBIX vamos a configurar en Alma el agente cambiando las siguentes lineas en el archivo /etc/zabbix/zabbix_agentd.conf:
+    Una vez que tenemos Zabbix vamos a configurar en Alma el agente cambiando las siguentes lineas en el archivo /etc/Zabbix/Zabbix_agentd.conf:
     Server=192.168.56.105
     ServerActive=192.168.56.105
     Hostname=AlmaRaid
 
-    Ahora, como zabbix tiene como puerto predeterminado el 10050, ejecutamos el siguiente comando en ALMA para poder utilizarlo:
+    Ahora, como Zabbix tiene como puerto predeterminado el 10050, ejecutamos el siguiente comando en ALMA para poder utilizarlo:
     sudo firewall-cmd --add-port=10050/tcp --permanent
     sudo firewall-cmd --reload
 
   <img width="1320" height="1369" alt="Captura desde 2026-11-01 13-38-47" src="https://github.com/user-attachments/assets/1f840cba-bee9-4a45-a2fe-e1d4aff435b3" />
   
-  ### Configuración de la web **ZABBIX**
+  ### Configuración de la web **Zabbix**
 
-  Ahora para configurar nuestra web **ZABBIX** y poder monitorear nuestra máquina ***Debian*** y ***Alma***, mientras que para nuestra máquina ***Debian*** no hemos tenido que hacer nada porque ya viene por defecto, para nuestra máquina ***Alma*** la hemos tenido que dar de alta como host poniendo su respectiva IP y el *Puerto 10050*, ya que es el predeterminado que se utiliza para **ZABBIX**, como grupo le ponemos *Linux servers*, y como plantilla *Linux by Zabbix agent*.
+  Ahora para configurar nuestra web **Zabbix** y poder monitorear nuestra máquina ***Debian*** y ***Alma***, mientras que para nuestra máquina ***Debian*** no hemos tenido que hacer nada porque ya viene por defecto, para nuestra máquina ***Alma*** la hemos tenido que dar de alta como host poniendo su respectiva IP y el *Puerto 10050*, ya que es el predeterminado que se utiliza para **Zabbix**, como grupo le ponemos *Linux servers*, y como plantilla *Linux by Zabbix agent*.
 
   <img width="1920" height="969" alt="Captura desde 2026-11-01 20-25-59" src="https://github.com/user-attachments/assets/12d538b9-1a83-4d2e-902b-41cce687a264" />
 
@@ -227,7 +231,7 @@
 
   <img width="1920" height="969" alt="Captura desde 2026-11-01 20-33-17" src="https://github.com/user-attachments/assets/4714dca3-e715-4247-8c77-dd4aae73df54" />
 
-  A continuación apagamos el servicio **HTTP** con el comando ```sudo systemctl stop httpd``` para simular la caída, y comprobamos en nuestro panel principal de la web **ZABBIX** que nos ha saltado el error.
+  A continuación apagamos el servicio **HTTP** con el comando ```sudo systemctl stop httpd``` para simular la caída, y comprobamos en nuestro panel principal de la web **Zabbix** que nos ha saltado el error.
 
   <img width="1920" height="969" alt="Captura desde 2026-11-01 20-36-07" src="https://github.com/user-attachments/assets/ec256693-4f0b-4bd3-bac3-cb6b8728ab68" />
 
@@ -237,11 +241,13 @@
 
   ### Problemas que me han surgido por el camino
 
-  Al instalar el agente en ***Alma***, hemos tenido que modificar el archivo ```/etc/zabbix/zabbix_agentd.conf``` para establecer como servidor de **ZABBIX** predeterminado el de nuestra máquina ***Debian***.
+  Al instalar el agente en ***Alma***, hemos tenido que modificar el archivo ```/etc/Zabbix/Zabbix_agentd.conf``` para establecer como servidor de **Zabbix** predeterminado el de nuestra máquina ***Debian***.
 
   En la métrica **SSH**, al poner ```net.tcp.service[ssh]``` y probarla nos daba error, por lo que tuvimos que modificarla añadiendo el puerto que habíamos cambiado por defecto quedándose así: ```net.tcp.service[ssh,,22022]```.
 
-  Al configurar el agente **ZABBIX**, nos hemos topado con que el puerto 10050 no funcionaba (puerto por defecto de **ZABBIX**), por lo que hemos tenido que abrir en el firewall para que pueda comunicarse con el agente y viceversa.
+  Al configurar el agente **Zabbix**, nos hemos topado con que el puerto 10050 no funcionaba (puerto por defecto de **Zabbix**), por lo que hemos tenido que abrir en el firewall para que pueda comunicarse con el agente y viceversa.
+
+  ---
 
   ## Lección 2
 
@@ -305,3 +311,45 @@ Una vez tenemos todo configurado, hemos probado que funcionara con ```ansible -i
   ### Aclaración sobre los resultados
 
   Al ejecutar los benchmarks, ver los resultados que nos da el PC, y mirar el porcentaje de uso de la CPU desde **Zabbix**, nos indica una hora distinta debido a que el benchmark utiliza una hora erronea.
+
+  ---
+
+  ## Lección 2:
+
+  ### Benchmarking de servidores web con **Apache Benchmark** en ***Debian*** y ***Alma***
+
+  En esta segunda parte de la práctica, nuestro objetivo ha sido evaluar y comparar el rendimiento de los servidores web **Apache** en nuestras máquinas virtuales ***Debian*** (`192.168.56.105`) y ***Alma*** (`192.168.56.110`) mediante la herramienta `ab`, monitorizando simultáneamente el tráfico de red en tiempo real desde **Zabbix**.
+
+  Para que la prueba fuera realista y el cliente no compitiera por recursos de CPU contra el propio servidor web, instalamos el paquete ```apache2-utils``` en nuestro equipo anfitrión y lanzamos desde él las peticiones HTTP a través de la red privada virtual.
+
+  Para probar cada servidor con dos niveles de carga distintos y mantener el tráfico el tiempo suficiente para que **Zabbix** reflejara los picos en sus gráficas, ejecutamos estas dos pruebas:
+  1. Una prueba ligera de baja concurrencia: ```ab -n 1000 -c 10 http://<IP>/```
+  2. Una prueba sostenida de alta concurrencia durante 65 segundos con 200 clientes simultáneos: ```ab -t 65 -n 2000000 -c 200 http://<IP>/```
+
+  En ***Debian***, con 10 usuarios concurrentes se alcanzaron **26 000.36 peticiones/segundo** y una latencia media de **0.385 ms**. Al aumentar la carga sostenida a 200 usuarios concurrentes durante 65 segundos, el servidor completó un total de **753 684 peticiones** sin ningún fallo, estabilizándose en **11 595.07 peticiones/segundo** con una latencia media de **17.249 ms**:
+
+  <img width="1320" height="1369" alt="Captura desde 2026-12-03 12-44-09" src="https://github.com/user-attachments/assets/1818a2f8-9a4d-417f-979a-6bff3bbc0c19" />
+  <img width="1320" height="1369" alt="Captura desde 2026-12-03 12-45-07" src="https://github.com/user-attachments/assets/a6844968-5ab2-4aed-aa34-8d8a33cec8ea" />
+
+  Al revisar la gráfica ```Interface enp0s8: Network traffic``` de ***Debian*** en **Zabbix**, observamos cómo el tráfico saliente pasa de apenas **269 Kbps** en reposo a alcanzar un pico máximo de **394.51 Mbps** durante la ráfaga de 200 conexiones simultáneas:
+
+  <img width="1824" height="535" alt="Captura desde 2026-12-03 12-48-17" src="https://github.com/user-attachments/assets/2f0d041c-b789-49e6-b5c1-79d44289b8cb" />
+
+  A continuación, repetimos exactamente las mismas pruebas contra ***Alma***. Con 10 usuarios concurrentes obtuvimos **6 367.89 peticiones/segundo** y una latencia media de **1.570 ms**. Durante la prueba sostenida de 65 segundos a 200 usuarios concurrentes, ***Alma*** completó **428 321 peticiones** sin errores, manteniendo una tasa media de **6 589.55 peticiones/segundo** y una latencia media de **30.351 ms**:
+
+  <img width="1320" height="1369" alt="Captura desde 2026-12-03 12-49-01" src="https://github.com/user-attachments/assets/968f180d-53d6-4284-8bc7-a9cc6b3b6edf" />
+  <img width="1320" height="1369" alt="Captura desde 2026-12-03 12-50-26" src="https://github.com/user-attachments/assets/ccdb4d90-f115-4420-8a7e-073c3e0bff6e" />
+
+  En la gráfica ```Interface enp0s8: Network traffic``` de ***Alma*** en **Zabbix**, el tráfico saliente sube desde los **4.3 Kbps** en reposo hasta un pico máximo de **6.58 Mbps** (un volumen menor en Mbps que en ***Debian***, lo que puede deberse a que nuestro fichero `index.html` de prueba en ***Alma*** ocupa 117 bytes frente a los 10 703 bytes de la página por defecto de ***Debian***):
+
+  <img width="1824" height="535" alt="Captura desde 2026-12-03 12-56-27" src="https://github.com/user-attachments/assets/067c349b-83fd-436a-8f74-8eae3a42cb91" />
+
+  Analizando los resultados en conjunto, comprobamos que ambos servidores aguantan sin perder una sola petición ráfagas prolongadas de 200 usuarios concurrentes. Sin embargo, ***Debian*** ofrece un rendimiento bruto notablemente superior en peticiones por segundo (casi el doble bajo máxima concurrencia y cuatro veces más con baja concurrencia), mientras que en ambos casos el aumento de usuarios simultáneos de 10 a 200 incrementa lógicamente el tiempo medio de respuesta por petición al repartirse el tiempo de CPU y los *workers* de Apache entre más conexiones activas.
+
+  ### Aclaración sobre la captura de picos en Zabbix
+
+  Inicialmente ejecutamos pruebas cortas de 10 000 peticiones que finalizaban en apenas medio segundo. Al comprobar las gráficas de **Zabbix**, notamos que apenas se reflejaba el pico de red debido a que **Zabbix** actualiza los datos una vez por minuto. Por ello sustituimos esa carga puntual por una ejecución sostenida de 65 segundos mediante el parámetro ```-t 65```, lo que nos permitió capturar el impacto real en las gráficas.
+
+  ---
+
+  
