@@ -13,7 +13,7 @@
 
   ## Lección 1:
   
-  Hemos instalado el sistema operativo ***Debian*** en una máquina virtual, configurando así las particiones y creando una serie de **RAID1** de tal forma que, usando el comando ```lsblk```, vemos que se nos queda el árbol de memoria que tenemos a continuación:
+  Hemos instalado el sistema operativo ***Debian*** en una máquina virtual, configurando así las particiones y creando una serie de **RAID1** de tal forma que, usando el comando `lsblk`, vemos que se nos queda el árbol de memoria que tenemos a continuación:
   
   <img width="2560" height="1329" alt="Captura desde 2026-09-24 21-42-29" src="https://github.com/user-attachments/assets/0cb120b5-c5b1-4555-a44c-e66168821c81" />
   
@@ -23,13 +23,13 @@
   
   En otra máquina virtual, hemos instalado esta vez el sistema operativo ***Alma*** por defecto.
   
-  Una vez dentro de nuestra máquina, con la ayuda de comandos de la terminal y scripts de configuración como ```fstab```, hemos conseguido agrandar el tamaño del directorio ```/var```, y usando el comando ```lsblk```, podemos observar que se nos ha quedado el siguiente árbol de memoria:
+  Una vez dentro de nuestra máquina, con la ayuda de comandos de la terminal y scripts de configuración como `fstab`, hemos conseguido agrandar el tamaño del directorio `/var`, y usando el comando `lsblk`, podemos observar que se nos ha quedado el siguiente árbol de memoria:
   
   <img width="2560" height="1329" alt="Captura desde 2026-09-24 21-13-53" src="https://github.com/user-attachments/assets/6fcc66d1-f8ce-4439-a957-77a12d3c167b" />
   
   Una vez establecida nuestra estructura en las memorias de ambas máquinas virtuales, con la ayuda de un un arhivo de configuración de las redes de ambas máquinas, las hemos configurado de tal forma en la que ***Debian*** y ***Alma*** puedan comunicarse entre sí.
   
-  Para probarlo hemos hecho un test con el comando ```ping```, probando así que se reciben señales de respuesta por parte de ambas máquinas:
+  Para probarlo hemos hecho un test con el comando `ping`, probando así que se reciben señales de respuesta por parte de ambas máquinas:
   
   <img width="2557" height="1329" alt="Captura desde 2026-09-24 21-10-25" src="https://github.com/user-attachments/assets/40711117-6f47-4617-8d69-9173c65af537" />
   
@@ -39,9 +39,9 @@
   
   Al igual que en la sesión 3, hemos creado una nueva máquina virtual nueva con la instalación del sistema operativo ***Alma*** por defecto.
   
-  Esta vez nuestro objetivo era hacer lo mismo que en la sesión anterior, es decir, agrandar el tamaño del directorio ```/var``` utilizando un **RAID1** y además cifrandolo.
+  Esta vez nuestro objetivo era hacer lo mismo que en la sesión anterior, es decir, agrandar el tamaño del directorio `/var` utilizando un **RAID1** y además cifrandolo.
   
-  Para ello hemos ejecutado todos estos comandos en la terminal, los cuáles vemos utilizando el comando ```history```:
+  Para ello hemos ejecutado todos estos comandos en la terminal, los cuáles vemos utilizando el comando `history`:
   
   <img width="1920" height="969" alt="Captura desde 2026-10-01 17-15-56" src="https://github.com/user-attachments/assets/5ae2c524-70e3-4807-b382-4b65d5cfe4b4" />
   
@@ -51,11 +51,11 @@
   
   <img width="1920" height="969" alt="Captura desde 2026-10-01 17-17-12" src="https://github.com/user-attachments/assets/26a6f029-fb17-4977-9030-ba35c626b4fa" />
   
-  Además, también hemos modificado el archivo ```fstab```, para que el punto de montaje de nuestro **RAID1** sea en ```/var```, y también el archivo ```crypttab``` para que cuando iniciemos la máquina se nos pida la clave de desencriptado, teniendo así nuestra carpeta ```/var``` lista para su uso al encender la máquina. 
+  Además, también hemos modificado el archivo `fstab`, para que el punto de montaje de nuestro **RAID1** sea en `/var`, y también el archivo `crypttab` para que cuando iniciemos la máquina se nos pida la clave de desencriptado, teniendo así nuestra carpeta `/var` lista para su uso al encender la máquina. 
   
-  Si no hiciéramos esto, cada vez que encendieramos la máquina tendriamos que hacer el comando ```cryptsetup luksOpen /dev/mapper/vgraid-newvar vgraid-newvar_open```
+  Si no hiciéramos esto, cada vez que encendieramos la máquina tendriamos que hacer el comando `cryptsetup luksOpen /dev/mapper/vgraid-newvar vgraid-newvar_open`
   
-  Una vez que tenemos todo hecho, comprobamos que el árbol de memoria se ha quedado como nosotros queríamos viéndolo con el comando ```lsblk```:
+  Una vez que tenemos todo hecho, comprobamos que el árbol de memoria se ha quedado como nosotros queríamos viéndolo con el comando `lsblk`:
   
   <img width="1920" height="969" alt="Captura desde 2026-10-01 17-17-46" src="https://github.com/user-attachments/assets/23945c4c-9413-4f56-b9dc-0a79504f66ff" />
 
@@ -65,15 +65,15 @@
 
   ## Lección 1:
 
-  En esta sesión lo que hemos hecho ha sido configurar el servicio ```ssh``` en las máquinas ***AlmaRaid*** y ***Debian***, así como algunas medidas de seguridad que voy a describir a continuación.
+  En esta sesión lo que hemos hecho ha sido configurar el servicio `ssh` en las máquinas ***AlmaRaid*** y ***Debian***, así como algunas medidas de seguridad que voy a describir a continuación.
 
-  Al instalar ```ssh``` en ambas máquinas, hemos editado el archivo de configuración ```/etc/ssh/sshd_config``` cambiando así el puerto por defecto al **22022** y prohibiendo el acceso al usuario **root** mediante ```ssh```, aunque en ***Alma*** hemos tenido utilizar un comando que se nos indicaba en este archivo para hacer funcionar el nuevo puerto, además de abrir este puerto en el **firewall** con el comando ```semanage```.
+  Al instalar `ssh` en ambas máquinas, hemos editado el archivo de configuración `/etc/ssh/sshd_config` cambiando así el puerto por defecto al **22022** y prohibiendo el acceso al usuario **root** mediante `ssh`, aunque en ***Alma*** hemos tenido utilizar un comando que se nos indicaba en este archivo para hacer funcionar el nuevo puerto, además de abrir este puerto en el **firewall** con el comando `semanage`.
 
-  A continuación hemos ejecutado ell comando ```ssh-keygen``` para crear claves de acceso, y las hemos compartido entre ambas máquinas con el comando ```ssh-copy-id USUARIO@IP -p 22022```, siendo ```USUARIO``` a quien le quieres compartir clave del PC con dirección ```IP```. Esto lo hemos hecho para poder conectar las máquinas sin falta de que estemos poniendo la contraseña cada vez que accedamos.
+  A continuación hemos ejecutado ell comando `ssh-keygen` para crear claves de acceso, y las hemos compartido entre ambas máquinas con el comando `ssh-copy-id USUARIO@IP -p 22022`, siendo `USUARIO` a quien le quieres compartir clave del PC con dirección `IP`. Esto lo hemos hecho para poder conectar las máquinas sin falta de que estemos poniendo la contraseña cada vez que accedamos.
 
   <img width="1142" height="772" alt="Captura desde 2026-10-08 17-07-57" src="https://github.com/user-attachments/assets/3226f53e-388e-464e-8898-301b18442cc8" />
 
-  Por último nos hemos descargado ```fail2ban``` para establecer los mecanismos extra de seguridad que he comentado antes. Para aplicar nuesta configuración de seguridad hemos copiado el contenido de  ```/etc/fail2ban/jail.conf``` en ```/etc/fail2ban/jail.local```, y una vez dentro, hemos activado las restricciones de ```ssh``` logrando así que después de un número de intentos de inicio de sesión, se bloquee la IP durante un cierto periodo de tiempo.
+  Por último nos hemos descargado `fail2ban` para establecer los mecanismos extra de seguridad que he comentado antes. Para aplicar nuesta configuración de seguridad hemos copiado el contenido de  `/etc/fail2ban/jail.conf` en `/etc/fail2ban/jail.local`, y una vez dentro, hemos activado las restricciones de `ssh` logrando así que después de un número de intentos de inicio de sesión, se bloquee la IP durante un cierto periodo de tiempo.
 
   <img width="1920" height="969" alt="Captura desde 2026-10-08 17-15-44" src="https://github.com/user-attachments/assets/4ba4e115-96df-4479-8c20-1518b7867151" />
 
@@ -81,15 +81,15 @@
 
   ## Lección 2
 
-  En esta sesión hemos creado una ```lamp``` tanto en ***Alma*** como en ***Debian***.
+  En esta sesión hemos creado una `lamp` tanto en ***Alma*** como en ***Debian***.
 
-  En ***Debian*** nos hemos instalado ```tasksel```, a través del cual nos hemos podido instalar ```apache2```, y una vez tenemos esto hecho lo único que hay que hacer es arrancar el proceso con ```systemctl start apache2``` y, poniendo nuestra **IP** en nuestro navegador, comprobamos que efectivamente nuestro servidor web está funcionando.
+  En ***Debian*** nos hemos instalado `tasksel`, a través del cual nos hemos podido instalar `apache2`, y una vez tenemos esto hecho lo único que hay que hacer es arrancar el proceso con `systemctl start apache2` y, poniendo nuestra **IP** en nuestro navegador, comprobamos que efectivamente nuestro servidor web está funcionando.
 
-  En ***Alma*** hemos instalado los servicios ```httpd```, ```php```, ```mariadb``` (mysql), y ```mariadb-server``` para poder alojar nuestro servidor en la máquina. Una vez tenemos todo instalado arrancamos los procesos con ```systemctl start nombre_proceso``` y si es necesario los activamos con ```systemctl enable nombre_proceso```.
+  En ***Alma*** hemos instalado los servicios `httpd`, `php`, `mariadb` (mysql), y `mariadb-server` para poder alojar nuestro servidor en la máquina. Una vez tenemos todo instalado arrancamos los procesos con `systemctl start nombre_proceso` y si es necesario los activamos con `systemctl enable nombre_proceso`.
 
   Una vez tenemos todos los procesos funcionando, al igual que con ***Debian*** comprobamos en nuestro navegador si tenemos funcionando nuestro servidor web poniendo la **IP** de la máquina.
 
-  A continuación hemos creado el fichero ```/var/www/html/index.php``` para hacer una serie de pruebas en nuestro servidor, y para que se vean los cambios desde el navegador, reiniciamos el servicio ```httpd```.
+  A continuación hemos creado el fichero `/var/www/html/index.php` para hacer una serie de pruebas en nuestro servidor, y para que se vean los cambios desde el navegador, reiniciamos el servicio `httpd`.
 
   <img width="1920" height="969" alt="Captura desde 2026-10-15 16-27-57" src="https://github.com/user-attachments/assets/def1b2d3-262f-44e3-982b-336865ee9669" />
 
@@ -99,13 +99,13 @@
 
   ## Lección 3
   
-  En esta práctica hemos aprendido principalmente a utilizar ```git```, además de ```dd```, ```cp```, ```tar``` y ```rsync``` entre otras utilidades más.
+  En esta práctica hemos aprendido principalmente a utilizar `git`, además de `dd`, `cp`, `tar` y `rsync` entre otras utilidades más.
   
-  Dentro de la máquina ***Debian*** hemos ido aprendiendo poco a poco las operaciones más importantes de ```git```, como lo son ```git init```, ```git add```, ```git commit``` y ```git status``` entre algunas otras, y a su vez hemos creado,  modificado, y subido a la nube de ```github``` el repositorio ```gta6```.
+  Dentro de la máquina ***Debian*** hemos ido aprendiendo poco a poco las operaciones más importantes de `git`, como lo son `git init`, `git add`, `git commit` y `git status` entre algunas otras, y a su vez hemos creado,  modificado, y subido a la nube de `github` el repositorio `gta6`.
 
-  Hemos aprendido también a crear nuevas ramas dentro del repositorio con el comando ```git branch <nombre>```, a cambiar de rama con ```git checkout <nombre>```, y a fusionarlas con ```git merge<nombre>```.
+  Hemos aprendido también a crear nuevas ramas dentro del repositorio con el comando `git branch <nombre>`, a cambiar de rama con `git checkout <nombre>`, y a fusionarlas con `git merge<nombre>`.
 
-  Por último, dejo aquí abajo una imagen con los ```commit``` que he ido haciendo en la clase, véase que he hecho pocos ```commit``` debido a que ya había utilizado ```git``` con anterioridad y me sabía la mayoría de los comandos vistos en la práctica.
+  Por último, dejo aquí abajo una imagen con los `commit` que he ido haciendo en la clase, véase que he hecho pocos `commit` debido a que ya había utilizado `git` con anterioridad y me sabía la mayoría de los comandos vistos en la práctica.
 
   <img width="1920" height="969" alt="Git" src="https://github.com/user-attachments/assets/19edf2a0-efb2-4259-9a36-b7748ca8d64d" />
 
@@ -119,11 +119,11 @@
 
   Esta prueba la hemos hecho para simular un accidente hardware que nos podría ocurrir en la vida real, el cual es que nos deje de funcionar uno de los discos de un **RAID0**. 
   
-  Provocamos un fallo software en el disco ```/dev/sdb2```, el cual pertenece a nuestro raid ```md1```, con el comando ```sudo mdadm --manage --set-faulty /dev/md1 /dev/sdb2```, y al revisar el archivo ```/proc/mdstat``` podemos comprobar que se nos ha desconectado del raid, por lo que nuestro disco ha quedado expuesto a que si hay otro fallo perdamos todos los datos permanentemente.
+  Provocamos un fallo software en el disco `/dev/sdb2`, el cual pertenece a nuestro raid `md1`, con el comando `sudo mdadm --manage --set-faulty /dev/md1 /dev/sdb2`, y al revisar el archivo `/proc/mdstat` podemos comprobar que se nos ha desconectado del raid, por lo que nuestro disco ha quedado expuesto a que si hay otro fallo perdamos todos los datos permanentemente.
   
-  Para arreglarlo lo que vamos a hacer es primero eliminar y luego volver a conectar nuestro disco al raid con los comandos ```sudo mdadm -r /dev/md1 /dev/sdb2``` y ```sudo mdadm -a /dev/md1 /dev/sdb2```.
+  Para arreglarlo lo que vamos a hacer es primero eliminar y luego volver a conectar nuestro disco al raid con los comandos `sudo mdadm -r /dev/md1 /dev/sdb2` y `sudo mdadm -a /dev/md1 /dev/sdb2`.
 
-  Por último, para comprobar que ha funcionado el montaje del raid, ejecutamos el comando ```watch -n 1 cat /proc/mdstat``` para ir viendo en tiempo real el porcentaje de los datos que se han copiado de una unidad a otra.
+  Por último, para comprobar que ha funcionado el montaje del raid, ejecutamos el comando `watch -n 1 cat /proc/mdstat` para ir viendo en tiempo real el porcentaje de los datos que se han copiado de una unidad a otra.
 
   <img width="2560" height="1329" alt="Captura desde 2026-10-31 18-56-05" src="https://github.com/user-attachments/assets/17c1b991-cfef-4281-bf2c-70ae252e2664" />
 
@@ -162,11 +162,11 @@
   <img width="1722" height="1203" alt="Captura desde 2026-11-01 13-28-15" src="https://github.com/user-attachments/assets/f568bf20-f722-4a81-a1ff-aaa198f36f08" />
   <img width="1722" height="1203" alt="Captura desde 2026-11-01 13-28-29" src="https://github.com/user-attachments/assets/3ce37f90-57c1-486c-a814-36c47cc0faca" />
 
-  Una vez tenemos instalado todo, nos metemos desde nuestro navegador y buscamos ```http://192.168.56.105/Zabbix```, la cual es la URL de nuestro servidor **Zabbix**.
+  Una vez tenemos instalado todo, nos metemos desde nuestro navegador y buscamos `http://192.168.56.105/Zabbix`, la cual es la URL de nuestro servidor **Zabbix**.
 
   <img width="2560" height="1329" alt="Captura desde 2026-11-01 13-28-58" src="https://github.com/user-attachments/assets/54888cb0-8a9f-4a2b-be88-bc0e52dc3a02" />
   
-  Cuando tengamos ya nuestra web iniciada, iniciamos sesion con las credenciales ```Usuario = Admin``` y ```Constraseña = Zabbix```, e inmediatamente cambiamos la contraseña para asegurarnos que nadie entre de una forma maliciosa.
+  Cuando tengamos ya nuestra web iniciada, iniciamos sesion con las credenciales `Usuario = Admin` y `Constraseña = Zabbix`, e inmediatamente cambiamos la contraseña para asegurarnos que nadie entre de una forma maliciosa.
 
   ### Instalación **Zabbix** ***Alma***
 
@@ -208,17 +208,17 @@
 
   A continuación, para controlar los puertos **SSH** y **HTTP** hemos añadido dos métricas:
   
-  Estado del servicio **SSH**: es del tipo comprobación sencilla con clave ```net.wqztcp.service[ssh,,22022]```, dejando ese hueco libre para que se utilice la IP que tenemos por defecto en el host, y ponemos 22022 porque es el puerto que habíamos establecido como predeterminado para este servicio.
+  Estado del servicio **SSH**: es del tipo comprobación sencilla con clave `net.wqztcp.service[ssh,,22022]`, dejando ese hueco libre para que se utilice la IP que tenemos por defecto en el host, y ponemos 22022 porque es el puerto que habíamos establecido como predeterminado para este servicio.
   
-  Estado del servicio **HTTP**: es del tipo comprobación sencilla y su clave es ```net.tcp.service[http]```, y en este no cambiamos el puerto porque no lo habíamos tocado anteriormente.
+  Estado del servicio **HTTP**: es del tipo comprobación sencilla y su clave es `net.tcp.service[http]`, y en este no cambiamos el puerto porque no lo habíamos tocado anteriormente.
 
   <img width="1210" height="130" alt="Captura desde 2026-11-01 20-27-32" src="https://github.com/user-attachments/assets/549a0c26-be25-4903-b42b-2315a7240aa9" />
 
   Además también vamos a añadir dos iniciadores para que de un aviso de cuando un servicio se caiga:
   
-  Servicio **SSH** caído en AlmaRaid: Expresión ```last(/AlmaRaid/net.tcp.service[ssh,,22022])=0``` y *Severidad Alta*.
+  Servicio **SSH** caído en AlmaRaid: Expresión `last(/AlmaRaid/net.tcp.service[ssh,,22022])=0` y *Severidad Alta*.
   
-  Servicio **HTTP** caído en AlmaRaid: Expresión ```last(/AlmaRaid/net.tcp.service[http])=0``` y *Severidad Alta*.
+  Servicio **HTTP** caído en AlmaRaid: Expresión `last(/AlmaRaid/net.tcp.service[http])=0` y *Severidad Alta*.
 
   <img width="1308" height="80" alt="Captura desde 2026-11-01 20-29-25" src="https://github.com/user-attachments/assets/ecd4cb5b-54b0-4fda-91cf-5fd4213b9e17" />
   <img width="1308" height="77" alt="Captura desde 2026-11-01 20-30-29" src="https://github.com/user-attachments/assets/bcc4a2be-cf64-4dbc-b122-92b66d6732d0" />
@@ -231,19 +231,19 @@
 
   <img width="1920" height="969" alt="Captura desde 2026-11-01 20-33-17" src="https://github.com/user-attachments/assets/4714dca3-e715-4247-8c77-dd4aae73df54" />
 
-  A continuación apagamos el servicio **HTTP** con el comando ```sudo systemctl stop httpd``` para simular la caída, y comprobamos en nuestro panel principal de la web **Zabbix** que nos ha saltado el error.
+  A continuación apagamos el servicio **HTTP** con el comando `sudo systemctl stop httpd` para simular la caída, y comprobamos en nuestro panel principal de la web **Zabbix** que nos ha saltado el error.
 
   <img width="1920" height="969" alt="Captura desde 2026-11-01 20-36-07" src="https://github.com/user-attachments/assets/ec256693-4f0b-4bd3-bac3-cb6b8728ab68" />
 
-  Por último encendemos de nuevo el servicio con el comando ```sudo systemctl start httpd``` y comprobamos que en nuestro panel se ha quitado la alerta del fallo y nos sale como resuelto.
+  Por último encendemos de nuevo el servicio con el comando `sudo systemctl start httpd` y comprobamos que en nuestro panel se ha quitado la alerta del fallo y nos sale como resuelto.
 
   <img width="1920" height="969" alt="Captura desde 2026-11-01 20-38-13" src="https://github.com/user-attachments/assets/ed03d57e-f5f6-4af6-a818-c1f844bc1c64" />
 
   ### Problemas que me han surgido por el camino
 
-  Al instalar el agente en ***Alma***, hemos tenido que modificar el archivo ```/etc/Zabbix/Zabbix_agentd.conf``` para establecer como servidor de **Zabbix** predeterminado el de nuestra máquina ***Debian***.
+  Al instalar el agente en ***Alma***, hemos tenido que modificar el archivo `/etc/Zabbix/Zabbix_agentd.conf` para establecer como servidor de **Zabbix** predeterminado el de nuestra máquina ***Debian***.
 
-  En la métrica **SSH**, al poner ```net.tcp.service[ssh]``` y probarla nos daba error, por lo que tuvimos que modificarla añadiendo el puerto que habíamos cambiado por defecto quedándose así: ```net.tcp.service[ssh,,22022]```.
+  En la métrica **SSH**, al poner `net.tcp.service[ssh]` y probarla nos daba error, por lo que tuvimos que modificarla añadiendo el puerto que habíamos cambiado por defecto quedándose así: `net.tcp.service[ssh,,22022]`.
 
   Al configurar el agente **Zabbix**, nos hemos topado con que el puerto 10050 no funcionaba (puerto por defecto de **Zabbix**), por lo que hemos tenido que abrir en el firewall para que pueda comunicarse con el agente y viceversa.
 
@@ -251,22 +251,22 @@
 
   ## Lección 2
 
-  En esta lección, hemos aprendido como levantar un servicio de monitorización de discos RAID automatizado localmente en ***Debian***, y la configuración de ```ansible``` para ejecutar tareas remotas en ***AlmaRaid***.
+  En esta lección, hemos aprendido como levantar un servicio de monitorización de discos RAID automatizado localmente en ***Debian***, y la configuración de `ansible` para ejecutar tareas remotas en ***AlmaRaid***.
 
-  Para automatizar la revisión del estado de nuestros RAIDs sin depender de ```cron```, se nos han dado tres ficheros llamados ```mon_raid```, uno con extensión *.py*, otro con *.service*, y otro con *.timer*, los cuales he enviado a la máquina ***Debian*** haciendo uso del servicio ```scp /ruta/local/archivo usuario@ip_remota:/ruta/destino/```.
+  Para automatizar la revisión del estado de nuestros RAIDs sin depender de `cron`, se nos han dado tres ficheros llamados `mon_raid`, uno con extensión *.py*, otro con *.service*, y otro con *.timer*, los cuales he enviado a la máquina ***Debian*** haciendo uso del servicio `scp /ruta/local/archivo usuario@ip_remota:/ruta/destino/`.
   
-Una vez que ya tenemos los archivos en nuestra máquina ***Debian***, usando la herramienta ```systemctl```, habilitamos primero nuestro ```mon_raid.timer```, el cual es el trigger de ```mon_raid.system```, con el comando ```sudo systemctl enable mon_raid.timer```. Por último habilitamos y arrancamos nuestro sistema ```mon_raid.system```, el cual nos ejecuta el fichero ```mon_raid.py```, con los comandos ```sudo systemctl enable mon_raid``` y ```sudo systemctl start mon_raid```.
+Una vez que ya tenemos los archivos en nuestra máquina ***Debian***, usando la herramienta `systemctl`, habilitamos primero nuestro `mon_raid.timer`, el cual es el trigger de `mon_raid.system`, con el comando `sudo systemctl enable mon_raid.timer`. Por último habilitamos y arrancamos nuestro sistema `mon_raid.system`, el cual nos ejecuta el fichero `mon_raid.py`, con los comandos `sudo systemctl enable mon_raid` y `sudo systemctl start mon_raid`.
 
-Ahora, para ver que todo está funcionando correctamente ejecutamos ```sudo systemctl status mon_raid.timer``` y ```sudo systemctl status mon_raid.timer```, y después, para ver si se ha ejecutado nuestro servicio y sus salidas, ejecutamos ```sudo journaltrl -u mon_raid```.
+Ahora, para ver que todo está funcionando correctamente ejecutamos `sudo systemctl status mon_raid.timer` y `sudo systemctl status mon_raid.timer`, y después, para ver si se ha ejecutado nuestro servicio y sus salidas, ejecutamos `sudo journaltrl -u mon_raid`.
 
 <img width="1920" height="969" alt="Captura desde 2026-11-05 16-07-25" src="https://github.com/user-attachments/assets/a27461af-9188-4fe6-9197-94d5f22fbc19" />
 <img width="1762" height="939" alt="Captura desde 2026-11-08 20-20-30" src="https://github.com/user-attachments/assets/acfac4b8-0a0e-4a04-a5b0-28dce0f5aacd" />
 
-A continuación, hemos instalado el servicio ```ansible```, el cual sirve para ejecutar comandos en varias máquinas al mismo tiempo desde solamente una. Inmediatamente ejecutamos el comando ```sudo ansible-config init >> /etc/ansible/ansible.conf``` para poder modificar los parámetros del servicio a nuestro gusto dentro de su archivo de configuración.
+A continuación, hemos instalado el servicio `ansible`, el cual sirve para ejecutar comandos en varias máquinas al mismo tiempo desde solamente una. Inmediatamente ejecutamos el comando `sudo ansible-config init >> /etc/ansible/ansible.conf` para poder modificar los parámetros del servicio a nuestro gusto dentro de su archivo de configuración.
 
-Después, hemos creado un fichero ```hosts``` con las IPs de las máquinas en las que queremos ejecutar los comandos, siendo estas IPs las de ***Debian*** y ***AlmaRaid***. Una vez que tenemos nuestro fichero, para que funcione el comando ```ansible``` hemos tenido que exportar desde la máquina ***Debian*** a si misma su clave pública de **SSH**, y la de ***AlmaRaid*** no ha hecho falta porque ya la habíamos exportado en una lección anterior.
+Después, hemos creado un fichero `hosts` con las IPs de las máquinas en las que queremos ejecutar los comandos, siendo estas IPs las de ***Debian*** y ***AlmaRaid***. Una vez que tenemos nuestro fichero, para que funcione el comando `ansible` hemos tenido que exportar desde la máquina ***Debian*** a si misma su clave pública de **SSH**, y la de ***AlmaRaid*** no ha hecho falta porque ya la habíamos exportado en una lección anterior.
 
-Una vez tenemos todo configurado, hemos probado que funcionara con ```ansible -i hosts all -m ping```, y hemos pasado con ```scp``` el archivo ```mon_raid.py``` a la máquina ***AlmaRaid*** para poder ejecutarlo de forma remota. Por último, hemos ejecutado ```ansible -i hosts all -a "/home/adrian/mon_raid.py"``` y comprobado que los resultados son los que esperamos.
+Una vez tenemos todo configurado, hemos probado que funcionara con `ansible -i hosts all -m ping`, y hemos pasado con `scp` el archivo `mon_raid.py` a la máquina ***AlmaRaid*** para poder ejecutarlo de forma remota. Por último, hemos ejecutado `ansible -i hosts all -a "/home/adrian/mon_raid.py"` y comprobado que los resultados son los que esperamos.
 
 <img width="1762" height="939" alt="Captura desde 2026-11-08 12-55-21" src="https://github.com/user-attachments/assets/e3385fa1-a0f8-4a94-8c02-e3d878896222" />
 
@@ -280,18 +280,18 @@ Una vez tenemos todo configurado, hemos probado que funcionara con ```ansible -i
 
   En esta primera parte de la práctica, nuestro objetivo ha sido evaluar y comparar el rendimiento de CPU de nuestras dos máquinas virtuales ***Debian*** y ***Alma*** ejecutando un mismo benchmark individual de **Phoronix Test Suite** y monitorizando simultáneamente el consumo de recursos desde **Zabbix**.
 
-  Antes de lanzar las pruebas, comprobamos que ambas máquinas virtuales contaban exactamente con los mismos recursos hardware asignados (4 vCPUs y 4 GiB de RAM) ejecutando el comando ```lscpu | grep -E "Model name|CPU\(s\):" && free -h``` en ambas terminales para asegurarnos de que la comparativa fuera justa:
+  Antes de lanzar las pruebas, comprobamos que ambas máquinas virtuales contaban exactamente con los mismos recursos hardware asignados (4 vCPUs y 4 GiB de RAM) ejecutando el comando `lscpu | grep -E "Model name|CPU\(s\):" && free -h` en ambas terminales para asegurarnos de que la comparativa fuera justa:
 
   <img width="2560" height="1329" alt="Captura desde 2026-12-03 10-47-30" src="https://github.com/user-attachments/assets/8aca4774-272a-4b94-8cb2-ccf117eec0ff" />
 
-  Para no saturar el disco de las máquinas virtuales, hemos elegido el benchmark individual ```pts/compress-7zip```, que mide la capacidad de compresión y descompresión en **MIPS**.
+  Para no saturar el disco de las máquinas virtuales, hemos elegido el benchmark individual `pts/compress-7zip`, que mide la capacidad de compresión y descompresión en **MIPS**.
 
-  En ***Debian***, tras instalar la herramienta, ejecutamos el benchmark con ```phoronix-test-suite benchmark pts/compress-7zip```, guardando los resultados bajo el nombre ```benchmark_debian```. Durante la ejecución, monitorizamos en tiempo real la gráfica de uso de CPU en **Zabbix**, observando un pico máximo del **80.62 %** y obteniendo una media de **28 433 MIPS** en compresión y **14 871 MIPS** en descompresión:
+  En ***Debian***, tras instalar la herramienta, ejecutamos el benchmark con `phoronix-test-suite benchmark pts/compress-7zip`, guardando los resultados bajo el nombre `benchmark_debian`. Durante la ejecución, monitorizamos en tiempo real la gráfica de uso de CPU en **Zabbix**, observando un pico máximo del **80.62 %** y obteniendo una media de **28 433 MIPS** en compresión y **14 871 MIPS** en descompresión:
 
   <img width="1320" height="1369" alt="Captura desde 2026-12-03 11-02-07" src="https://github.com/user-attachments/assets/e0bcc11c-bfd0-4766-b993-2be55fd6e0dc" />
   <img width="1824" height="465" alt="Captura desde 2026-12-03 11-02-23" src="https://github.com/user-attachments/assets/e86096b0-dde9-4d00-b6c3-08dff387d8e1" />
 
-  A continuación, repetimos exactamente el mismo proceso en ***Alma*** ejecutando ```phoronix-test-suite benchmark pts/compress-7zip``` y guardando los resultados como ```benchmark_alma```. En este caso, el pico de CPU registrado en **Zabbix** alcanzó el **52.59 %**, logrando una media de **29 198 MIPS** en compresión y **15 580 MIPS** en descompresión:
+  A continuación, repetimos exactamente el mismo proceso en ***Alma*** ejecutando `phoronix-test-suite benchmark pts/compress-7zip` y guardando los resultados como `benchmark_alma`. En este caso, el pico de CPU registrado en **Zabbix** alcanzó el **52.59 %**, logrando una media de **29 198 MIPS** en compresión y **15 580 MIPS** en descompresión:
 
   <img width="1320" height="1369" alt="Captura desde 2026-12-03 11-08-31" src="https://github.com/user-attachments/assets/3f847034-f7da-4cf1-8e9c-da3dd74250bb" />
   <img width="1824" height="465" alt="Captura desde 2026-12-03 11-09-20" src="https://github.com/user-attachments/assets/015a7e17-bd6d-42e9-85f4-c6975ec33579" />
@@ -300,7 +300,7 @@ Una vez tenemos todo configurado, hemos probado que funcionara con ```ansible -i
 
   ### Ejercicio opcional: Benchmark en contenedor **Docker**
 
-  Como ampliación, hemos vuelto a ejecutar exactamente el mismo test ```pts/compress-7zip``` dentro de un contenedor **Docker** con imagen de ***Debian*** sobre nuestra propia máquina virtual ***Debian***, manteniendo así exactamente el mismo hardware con el que hemos ejecutado los benchmarks anteriormente.
+  Como ampliación, hemos vuelto a ejecutar exactamente el mismo test `pts/compress-7zip` dentro de un contenedor **Docker** con imagen de ***Debian*** sobre nuestra propia máquina virtual ***Debian***, manteniendo así exactamente el mismo hardware con el que hemos ejecutado los benchmarks anteriormente.
 
   Al finalizar la prueba, obtuvimos **28 918 MIPS** en compresión y **14 788 MIPS** en descompresión:
 
@@ -310,7 +310,7 @@ Una vez tenemos todo configurado, hemos probado que funcionara con ```ansible -i
   
   ### Aclaración sobre los resultados
 
-  Al ejecutar los benchmarks, ver los resultados que nos da el PC, y mirar el porcentaje de uso de la CPU desde **Zabbix**, nos indica una hora distinta debido a que el benchmark utiliza una hora erronea.
+  Al ejecutar los benchmarks, ver los resultados que nos da el PC, y mirar el porcentaje de uso de la CPU desde **Zabbix**, nos indica una hora distinta debido a que el benchmark utiliza el formato UTC.
 
   ---
 
@@ -320,18 +320,18 @@ Una vez tenemos todo configurado, hemos probado que funcionara con ```ansible -i
 
   En esta segunda parte de la práctica, nuestro objetivo ha sido evaluar y comparar el rendimiento de los servidores web **Apache** en nuestras máquinas virtuales ***Debian*** (`192.168.56.105`) y ***Alma*** (`192.168.56.110`) mediante la herramienta `ab`, monitorizando simultáneamente el tráfico de red en tiempo real desde **Zabbix**.
 
-  Para que la prueba fuera realista y el cliente no compitiera por recursos de CPU contra el propio servidor web, instalamos el paquete ```apache2-utils``` en nuestro equipo anfitrión y lanzamos desde él las peticiones HTTP a través de la red privada virtual.
+  Para que la prueba fuera realista y el cliente no compitiera por recursos de CPU contra el propio servidor web, instalamos el paquete `apache2-utils` en nuestro equipo anfitrión y lanzamos desde él las peticiones HTTP a través de la red privada virtual, comprobando además en el cliente que `ab` no llegaba a saturar los núcleos de nuestro portátil ni a generar cuellos de botella durante el envío de peticiones.
 
   Para probar cada servidor con dos niveles de carga distintos y mantener el tráfico el tiempo suficiente para que **Zabbix** reflejara los picos en sus gráficas, ejecutamos estas dos pruebas:
-  1. Una prueba ligera de baja concurrencia: ```ab -n 1000 -c 10 http://<IP>/```
-  2. Una prueba sostenida de alta concurrencia durante 65 segundos con 200 clientes simultáneos: ```ab -t 65 -n 2000000 -c 200 http://<IP>/```
+  1. Una prueba ligera de baja concurrencia: `ab -n 1000 -c 10 http://<IP>/`
+  2. Una prueba sostenida de alta concurrencia durante 65 segundos con 200 clientes simultáneos: `ab -t 65 -n 2000000 -c 200 http://<IP>/`
 
   En ***Debian***, con 10 usuarios concurrentes se alcanzaron **26 000.36 peticiones/segundo** y una latencia media de **0.385 ms**. Al aumentar la carga sostenida a 200 usuarios concurrentes durante 65 segundos, el servidor completó un total de **753 684 peticiones** sin ningún fallo, estabilizándose en **11 595.07 peticiones/segundo** con una latencia media de **17.249 ms**:
 
   <img width="1320" height="1369" alt="Captura desde 2026-12-03 12-44-09" src="https://github.com/user-attachments/assets/1818a2f8-9a4d-417f-979a-6bff3bbc0c19" />
   <img width="1320" height="1369" alt="Captura desde 2026-12-03 12-45-07" src="https://github.com/user-attachments/assets/a6844968-5ab2-4aed-aa34-8d8a33cec8ea" />
 
-  Al revisar la gráfica ```Interface enp0s8: Network traffic``` de ***Debian*** en **Zabbix**, observamos cómo el tráfico saliente pasa de apenas **269 Kbps** en reposo a alcanzar un pico máximo de **394.51 Mbps** durante la ráfaga de 200 conexiones simultáneas:
+  Al revisar la gráfica `Interface enp0s8: Network traffic` de ***Debian*** en **Zabbix**, observamos cómo el tráfico saliente pasa de apenas **269 Kbps** en reposo a alcanzar un pico máximo de **394.51 Mbps** durante la ráfaga de 200 conexiones simultáneas:
 
   <img width="1824" height="535" alt="Captura desde 2026-12-03 12-48-17" src="https://github.com/user-attachments/assets/2f0d041c-b789-49e6-b5c1-79d44289b8cb" />
 
@@ -340,15 +340,15 @@ Una vez tenemos todo configurado, hemos probado que funcionara con ```ansible -i
   <img width="1320" height="1369" alt="Captura desde 2026-12-03 12-49-01" src="https://github.com/user-attachments/assets/968f180d-53d6-4284-8bc7-a9cc6b3b6edf" />
   <img width="1320" height="1369" alt="Captura desde 2026-12-03 12-50-26" src="https://github.com/user-attachments/assets/ccdb4d90-f115-4420-8a7e-073c3e0bff6e" />
 
-  En la gráfica ```Interface enp0s8: Network traffic``` de ***Alma*** en **Zabbix**, el tráfico saliente sube desde los **4.3 Kbps** en reposo hasta un pico máximo de **6.58 Mbps** (un volumen menor en Mbps que en ***Debian***, lo que puede deberse a que nuestro fichero `index.html` de prueba en ***Alma*** ocupa 117 bytes frente a los 10 703 bytes de la página por defecto de ***Debian***):
+  En la gráfica `Interface enp0s8: Network traffic` de ***Alma*** en **Zabbix**, el tráfico saliente sube desde los **4.3 Kbps** en reposo hasta un pico máximo de **6.58 Mbps** (un volumen menor en Mbps que en ***Debian***, lo que puede deberse a que nuestro fichero `index.html` de prueba en ***Alma*** ocupa 117 bytes frente a los 10 703 bytes de la página por defecto de ***Debian***):
 
   <img width="1824" height="535" alt="Captura desde 2026-12-03 12-56-27" src="https://github.com/user-attachments/assets/067c349b-83fd-436a-8f74-8eae3a42cb91" />
 
-  Analizando los resultados en conjunto, comprobamos que ambos servidores aguantan sin perder una sola petición ráfagas prolongadas de 200 usuarios concurrentes. Sin embargo, ***Debian*** ofrece un rendimiento bruto notablemente superior en peticiones por segundo (casi el doble bajo máxima concurrencia y cuatro veces más con baja concurrencia), mientras que en ambos casos el aumento de usuarios simultáneos de 10 a 200 incrementa lógicamente el tiempo medio de respuesta por petición al repartirse el tiempo de CPU y los *workers* de Apache entre más conexiones activas.
+  Analizando los resultados en conjunto, comprobamos que ambos servidores aguantan sin perder una sola petición ráfagas prolongadas de 200 usuarios concurrentes. Aunque ***Alma*** sirve un fichero `index.html` mucho más ligero que el de ***Debian***, ***Debian*** ofrece un rendimiento bruto notablemente superior en peticiones por segundo (casi el doble bajo máxima concurrencia y cuatro veces más con baja concurrencia), lo cual se explica por diferencias en la configuración por defecto de de Apache y el filtrado de red activo (`firewalld`) en ***Alma***. En ambos casos, aumentar de 10 a 200 usuarios simultáneos incrementa lógicamente el tiempo medio de respuesta al repartirse la CPU y los hilos de Apache entre más conexiones activas.
 
   ### Aclaración sobre la captura de picos en Zabbix
 
-  Inicialmente ejecutamos pruebas cortas de 10 000 peticiones que finalizaban en apenas medio segundo. Al comprobar las gráficas de **Zabbix**, notamos que apenas se reflejaba el pico de red debido a que **Zabbix** actualiza los datos una vez por minuto. Por ello sustituimos esa carga puntual por una ejecución sostenida de 65 segundos mediante el parámetro ```-t 65```, lo que nos permitió capturar el impacto real en las gráficas.
+  Inicialmente ejecutamos pruebas cortas de 10 000 peticiones que finalizaban en apenas medio segundo. Al comprobar las gráficas de **Zabbix**, notamos que apenas se reflejaba el pico de red debido a que **Zabbix** actualiza los datos una vez por minuto. Por ello sustituimos esa carga puntual por una ejecución sostenida de 65 segundos mediante el parámetro `-t 65`, lo que nos permitió capturar el impacto real en las gráficas.
 
   ---
 
