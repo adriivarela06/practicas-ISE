@@ -263,3 +263,45 @@ Después, hemos creado un fichero ```hosts``` con las IPs de las máquinas en la
 Una vez tenemos todo configurado, hemos probado que funcionara con ```ansible -i hosts all -m ping```, y hemos pasado con ```scp``` el archivo ```mon_raid.py``` a la máquina ***AlmaRaid*** para poder ejecutarlo de forma remota. Por último, hemos ejecutado ```ansible -i hosts all -a "/home/adrian/mon_raid.py"``` y comprobado que los resultados son los que esperamos.
 
 <img width="1762" height="939" alt="Captura desde 2026-11-08 12-55-21" src="https://github.com/user-attachments/assets/e3385fa1-a0f8-4a94-8c02-e3d878896222" />
+
+---
+
+# Práctica 4
+
+  ## Lección 1:
+
+  ### Benchmarking del sistema con **Phoronix Test Suite** en ***Debian*** y ***Alma***
+
+  En esta primera parte de la práctica, nuestro objetivo ha sido evaluar y comparar el rendimiento de CPU de nuestras dos máquinas virtuales ***Debian*** y ***Alma*** ejecutando un mismo benchmark individual de **Phoronix Test Suite** y monitorizando simultáneamente el consumo de recursos desde **Zabbix**.
+
+  Antes de lanzar las pruebas, comprobamos que ambas máquinas virtuales contaban exactamente con los mismos recursos hardware asignados (4 vCPUs y 4 GiB de RAM) ejecutando el comando ```lscpu | grep -E "Model name|CPU\(s\):" && free -h``` en ambas terminales para asegurarnos de que la comparativa fuera justa:
+
+  <img width="2560" height="1329" alt="Captura desde 2026-12-03 10-47-30" src="https://github.com/user-attachments/assets/8aca4774-272a-4b94-8cb2-ccf117eec0ff" />
+
+  Para no saturar el disco de las máquinas virtuales, hemos elegido el benchmark individual ```pts/compress-7zip```, que mide la capacidad de compresión y descompresión en **MIPS**.
+
+  En ***Debian***, tras instalar la herramienta, ejecutamos el benchmark con ```phoronix-test-suite benchmark pts/compress-7zip```, guardando los resultados bajo el nombre ```benchmark_debian```. Durante la ejecución, monitorizamos en tiempo real la gráfica de uso de CPU en **Zabbix**, observando un pico máximo del **80.62 %** y obteniendo una media de **28 433 MIPS** en compresión y **14 871 MIPS** en descompresión:
+
+  <img width="1320" height="1369" alt="Captura desde 2026-12-03 11-02-07" src="https://github.com/user-attachments/assets/e0bcc11c-bfd0-4766-b993-2be55fd6e0dc" />
+  <img width="1824" height="465" alt="Captura desde 2026-12-03 11-02-23" src="https://github.com/user-attachments/assets/e86096b0-dde9-4d00-b6c3-08dff387d8e1" />
+
+  A continuación, repetimos exactamente el mismo proceso en ***Alma*** ejecutando ```phoronix-test-suite benchmark pts/compress-7zip``` y guardando los resultados como ```benchmark_alma```. En este caso, el pico de CPU registrado en **Zabbix** alcanzó el **52.59 %**, logrando una media de **29 198 MIPS** en compresión y **15 580 MIPS** en descompresión:
+
+  <img width="1320" height="1369" alt="Captura desde 2026-12-03 11-08-31" src="https://github.com/user-attachments/assets/3f847034-f7da-4cf1-8e9c-da3dd74250bb" />
+  <img width="1824" height="465" alt="Captura desde 2026-12-03 11-09-20" src="https://github.com/user-attachments/assets/015a7e17-bd6d-42e9-85f4-c6975ec33579" />
+
+  Comparando ambos resultados, observamos que ***Alma*** obtiene un rendimiento ligeramente superior a ***Debian***. Esto puede deberse a que ***Debian*** soporta en segundo plano la carga del servidor **Zabbix** y su base de datos, lo que también puede explicar que su pico de CPU sea más elevado.
+
+  ### Ejercicio opcional: Benchmark en contenedor **Docker**
+
+  Como ampliación, hemos vuelto a ejecutar exactamente el mismo test ```pts/compress-7zip``` dentro de un contenedor **Docker** con imagen de ***Debian*** sobre nuestra propia máquina virtual ***Debian***, manteniendo así exactamente el mismo hardware con el que hemos ejecutado los benchmarks anteriormente.
+
+  Al finalizar la prueba, obtuvimos **28 918 MIPS** en compresión y **14 788 MIPS** en descompresión:
+
+  <img width="1320" height="1369" alt="Captura desde 2026-12-03 11-19-14" src="https://github.com/user-attachments/assets/487c444f-d62b-4454-a018-c14a62262f55" />
+
+  Como podemos comprobar, los valores son prácticamente idénticos a los obtenidos ejecutando el test directamente sobre la máquina virtual sin contenedor. Esto demuestra que **Docker** apenas introduce penalización en tareas intensivas de CPU al compartir directamente el kernel del sistema anfitrión sin necesidad de virtualizar el hardware como hace un hipervisor.
+  
+  ### Aclaración sobre los resultados
+
+  Al ejecutar los benchmarks, ver los resultados que nos da el PC, y mirar el porcentaje de uso de la CPU desde **Zabbix**, nos indica una hora distinta debido a que el benchmark utiliza una hora erronea.
