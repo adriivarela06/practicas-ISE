@@ -391,5 +391,44 @@ Una vez tenemos todo configurado, hemos probado que funcionara con `ansible -i h
   <img width="2098" height="1202" alt="Captura desde 2026-12-03 20-45-42" src="https://github.com/user-attachments/assets/f02d2990-bb43-498d-944f-13337151a712" />
   <img width="2098" height="1202" alt="Captura desde 2026-12-03 20-45-47" src="https://github.com/user-attachments/assets/c4bdc6a8-012a-4326-ba85-d67107f74f45" />
 
----
+  ---
 
+  ## Lección 3:
+
+  ### Ejercicio Opcional 2: Ajuste y optimización del servidor web **Apache** en ***Debian***
+
+  En esta última parte de la práctica, nuestro objetivo ha sido analizar el impacto real que tiene el ajuste de parámetros internos del servidor web **Apache** en nuestra máquina virtual ***Debian*** (`192.168.56.105`) ante una carga sostenida de alta concurrencia, comparando su rendimiento antes y después de la optimización mediante **Apache Benchmark** (`ab`) y la monitorización de red en **Zabbix**.
+
+  En primer lugar, inspeccionamos la configuración inicial del servicio en ***Debian*** para establecer una referencia. Comprobamos que **Apache** estaba operando con el módulo de multiprocesamiento `mpm_prefork` (que crea un proceso independiente del sistema operativo por cada conexión simultánea), con un límite máximo de **150 trabajadores** (`MaxRequestWorkers 150`) y un tiempo de retención de conexiones persistentes de **5 segundos** (`KeepAliveTimeout 5`):
+
+  <img width="1000" height="1009" alt="Captura desde 2026-12-04 16-12-45" src="https://github.com/user-attachments/assets/68464d7f-2e40-474c-8064-64642bf42ad3" />
+
+  Con esta configuración por defecto, lanzamos desde nuestro equipo anfitrión una ráfaga sostenida de **200 conexiones concurrentes durante 65 segundos** mediante `ab -t 65 -n 2000000 -c 200 http://192.168.56.105/`. El servidor completó **1 758 399 peticiones** sin ningún fallo, alcanzando una tasa media de **27 052.29 peticiones/segundo**, un tiempo medio de respuesta de **7.393 ms** y una mediana de **7 ms**:
+
+  <img width="1000" height="1009" alt="Captura desde 2026-12-04 16-15-58" src="https://github.com/user-attachments/assets/1191e3c7-e252-4b20-b8fb-d0003adc22b4" />
+
+  A continuación, aplicamos tres modificaciones orientadas a mejorar la gestión de la concurrencia y reducir la latencia de respuesta bajo múltiples clientes simultáneos:
+
+  1. **Cambio de modelo de concurrencia (`mpm_prefork` → `mpm_event`):** sustituimos el MPM basado en procesos por el modelo híbrido orientado a eventos (`mpm_event`), que gestiona las conexiones mediante hilos ligeros asíncronos. Para mantener compatibilidad con la interfaz web de **Zabbix** bajo `mpm_event`, migramos la ejecución de PHP al gestor de procesos independiente **PHP-FPM** (`proxy_fcgi`).
+  2. **Ampliación de trabajadores simultáneos (`MaxRequestWorkers`):** elevamos el límite de **150** a **250** hilos trabajadores (`StartServers 3`, `MinSpareThreads 75`, `MaxSpareThreads 250` y `ThreadsPerChild 25`) en `/etc/apache2/mods-available/mpm_event.conf`, evitando que los 200 clientes simultáneos tuvieran que esperar en cola.
+  3. **Reducción del tiempo de espera en conexiones persistentes (`KeepAliveTimeout`):** rebajamos este parámetro de **5** a **2 segundos** en `/etc/apache2/apache2.conf` para liberar con mayor rapidez los hilos ocupados por conexiones inactivas.
+
+  Tras validar la sintaxis y reiniciar el servicio, verificamos en la terminal de ***Debian*** que `Server MPM: event` y todos los nuevos valores estuvieran activos:
+
+  <img width="1000" height="1009" alt="Captura desde 2026-12-04 16-36-27" src="https://github.com/user-attachments/assets/634174c9-71c7-49b0-b966-585c80f166e7" />
+
+  Seguidamente, repetimos exactamente el mismo test de carga (`ab -t 65 -n 2000000 -c 200 http://192.168.56.105/`) desde nuestro anfitrión para evaluar el comportamiento tras los ajustes. En esta segunda ejecución, el servidor completó **1 390 011 peticiones** sin errores, logrando una tasa media de **21 384.78 peticiones/segundo** y una latencia media de **9.352 ms**:
+
+  <img width="1000" height="1009" alt="Captura desde 2026-12-04 16-38-52" src="https://github.com/user-attachments/assets/fd4034d0-f3bd-43bf-9a4c-ff0c4ac3745f" />
+
+
+  En la gráfica `Interface enp0s8: Network traffic` de **Zabbix**, observamos cómo el tráfico saliente de ***Debian*** durante la ráfaga optimizada alcanza un pico máximo de **727.54 Mbps** sin registrar ningún paquete descartado ni errores de transmisión:
+
+  <img width="1811" height="529" alt="Captura desde 2026-12-04 16-42-30" src="https://github.com/user-attachments/assets/df341dec-a88c-4708-bfe5-0537b532de5a" />
+
+  #### Conclusiones sobre el ajuste de rendimiento
+
+  Al contrastar las métricas detalladas de ambos benchmarks, observamos un comportamiento característico del ajuste de sistemas en entornos virtualizados con recursos finitos:
+
+  * **Reducción de la latencia típica (mediana):** la combinación de hilos asíncronos en `mpm_event` y la liberación rápida de conexiones (`KeepAliveTimeout 2`) reduce la mediana del tiempo de respuesta a menos de la mitad, pasando de **7 ms** a **3 ms** (con un mínimo de **0 ms** frente a los **2 ms** iniciales), lo que significa que más del 50 % de las peticiones se resuelven de forma prácticamente instantánea.
+  * **Compromiso entre concurrencia y capacidad de CPU de la MV:** al elevar `MaxRequestWorkers` a **250** y mantener activo en segundo plano el demonio **PHP-FPM**, la máquina virtual acepta más hilos trabajando en paralelo bajo saturación extrema (`-c 200`), lo que introduce mayor contención de CPU en los picos (elevando el percentil 99 % de **22 ms** a **115 ms** y el tiempo máximo puntual de **131 ms** a **479 ms**) y sitúa el rendimiento medio sostenido en **21 384.78 req/s**. Esto demuestra que aumentar el número de hilos máximos mejora la respuesta mediana y evita rechazos de conexión, pero debe equilibrarse siempre con los núcleos virtuales asignados al servidor.
