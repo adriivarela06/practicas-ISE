@@ -276,7 +276,7 @@ Una vez tenemos todo configurado, hemos probado que funcionara con `ansible -i h
 
   ## Lección 1:
 
-  ### Benchmarking del sistema con **Phoronix Test Suite** en ***Debian*** y ***Alma***
+  ### Ejercicio Obligatorio 1: Benchmarking del sistema con **Phoronix Test Suite** en ***Debian*** y ***Alma***
 
   En esta primera parte de la práctica, nuestro objetivo ha sido evaluar y comparar el rendimiento de CPU de nuestras dos máquinas virtuales ***Debian*** y ***Alma*** ejecutando un mismo benchmark individual de **Phoronix Test Suite** y monitorizando simultáneamente el consumo de recursos desde **Zabbix**.
 
@@ -297,8 +297,9 @@ Una vez tenemos todo configurado, hemos probado que funcionara con `ansible -i h
   <img width="1824" height="465" alt="Captura desde 2026-12-03 11-09-20" src="https://github.com/user-attachments/assets/015a7e17-bd6d-42e9-85f4-c6975ec33579" />
 
   Comparando ambos resultados, observamos que ***Alma*** obtiene un rendimiento ligeramente superior a ***Debian***. Esto puede deberse a que ***Debian*** soporta en segundo plano la carga del servidor **Zabbix** y su base de datos, lo que también puede explicar que su pico de CPU sea más elevado.
+  
 
-  ### Ejercicio opcional: Benchmark en contenedor **Docker**
+  ### Ejercicio Opcional 1: Benchmark en contenedor **Docker**
 
   Como ampliación, hemos vuelto a ejecutar exactamente el mismo test `pts/compress-7zip` dentro de un contenedor **Docker** con imagen de ***Debian*** sobre nuestra propia máquina virtual ***Debian***, manteniendo así exactamente el mismo hardware con el que hemos ejecutado los benchmarks anteriormente.
 
@@ -308,7 +309,7 @@ Una vez tenemos todo configurado, hemos probado que funcionara con `ansible -i h
 
   Como podemos comprobar, los valores son prácticamente idénticos a los obtenidos ejecutando el test directamente sobre la máquina virtual sin contenedor. Esto demuestra que **Docker** apenas introduce penalización en tareas intensivas de CPU al compartir directamente el kernel del sistema anfitrión sin necesidad de virtualizar el hardware como hace un hipervisor.
   
-  ### Aclaración sobre los resultados
+  #### Aclaración sobre los resultados
 
   Al ejecutar los benchmarks, ver los resultados que nos da el PC, y mirar el porcentaje de uso de la CPU desde **Zabbix**, nos indica una hora distinta debido a que el benchmark utiliza el formato UTC.
 
@@ -316,7 +317,7 @@ Una vez tenemos todo configurado, hemos probado que funcionara con `ansible -i h
 
   ## Lección 2:
 
-  ### Benchmarking de servidores web con **Apache Benchmark** en ***Debian*** y ***Alma***
+  ### Ejercicio Obligatorio 2: Benchmarking de servidores web con **Apache Benchmark** en ***Debian*** y ***Alma***
 
   En esta segunda parte de la práctica, nuestro objetivo ha sido evaluar y comparar el rendimiento de los servidores web **Apache** en nuestras máquinas virtuales ***Debian*** (`192.168.56.105`) y ***Alma*** (`192.168.56.110`) mediante la herramienta `ab`, monitorizando simultáneamente el tráfico de red en tiempo real desde **Zabbix**.
 
@@ -346,10 +347,49 @@ Una vez tenemos todo configurado, hemos probado que funcionara con `ansible -i h
 
   Analizando los resultados en conjunto, comprobamos que ambos servidores aguantan sin perder una sola petición ráfagas prolongadas de 200 usuarios concurrentes. Aunque ***Alma*** sirve un fichero `index.html` mucho más ligero que el de ***Debian***, ***Debian*** ofrece un rendimiento bruto notablemente superior en peticiones por segundo (casi el doble bajo máxima concurrencia y cuatro veces más con baja concurrencia), lo cual se explica por diferencias en la configuración por defecto de de Apache y el filtrado de red activo (`firewalld`) en ***Alma***. En ambos casos, aumentar de 10 a 200 usuarios simultáneos incrementa lógicamente el tiempo medio de respuesta al repartirse la CPU y los hilos de Apache entre más conexiones activas.
 
-  ### Aclaración sobre la captura de picos en Zabbix
+  #### Aclaración sobre la captura de picos en Zabbix
 
   Inicialmente ejecutamos pruebas cortas de 10 000 peticiones que finalizaban en apenas medio segundo. Al comprobar las gráficas de **Zabbix**, notamos que apenas se reflejaba el pico de red debido a que **Zabbix** actualiza los datos una vez por minuto. Por ello sustituimos esa carga puntual por una ejecución sostenida de 65 segundos mediante el parámetro `-t 65`, lo que nos permitió capturar el impacto real en las gráficas.
 
-  ---
+  ### Ejercicio Obligatorio 3: Pruebas de carga y rendimiento de una API REST con **JMeter** y **Docker**
 
-  
+  En este tercer ejercicio de la práctica, nuestro objetivo ha sido desplegar una aplicación basada en microservicios mediante contenedores **Docker** en nuestra máquina virtual ***Debian*** (`192.168.56.105`) y someter su API REST a un escenario de carga concurrente con **Apache JMeter**, simulando el comportamiento simultáneo de alumnos y administradores.
+
+  Para comenzar, clonamos el repositorio `ISE-P4App` en ***Debian*** y revisamos su historial y contenido. Al inspeccionar el registro con `git log --stat`, identificamos varias malas prácticas en el uso de **Git**: un único *commit* masivo (`41 files changed, 35624 insertions(+)`) con un mensaje poco descriptivo (*"Refactorizado!"*) en el que además se incluyeron archivos de configuración local del entorno de desarrollo (`.idea/`) y bloqueos de dependencias (`package-lock.json`) que deberían estar excluidos en `.gitignore`:
+
+  <img width="1320" height="1369" alt="Captura desde 2026-12-03 18-21-06" src="https://github.com/user-attachments/assets/4d7e5f66-e7c3-4c20-a12f-23ed2711bb73" />
+
+  A continuación, levantamos la arquitectura de la aplicación compuesta por dos contenedores y verificamos mediante `sudo docker ps` que ambos servicios estuvieran activos y exponiendo correctamente sus puertos:
+
+  <img width="1320" height="1369" alt="Captura desde 2026-12-03 18-29-47" src="https://github.com/user-attachments/assets/0f52ac3b-f154-4ac3-b3a1-14c0efcfe43e" />
+
+  Para lanzar la carga desde nuestro equipo anfitrión sin competir por recursos de CPU con los contenedores, desplegamos **JMeter** y diseñamos el plan `plan_pruebas_ise.jmx`. En la raíz del **Plan de Pruebas** definimos un **Gestor de Cabecera HTTP** con `Content-Type: application/x-www-form-urlencoded` y centralizamos la IP (`192.168.56.105`) y el puerto (`3000`) en **Valores por Defecto para Petición HTTP**:
+
+  <img width="2098" height="1202" alt="Captura desde 2026-12-03 20-41-40" src="https://github.com/user-attachments/assets/ad451df3-4c1d-4da7-8b1f-2ace3c41fab0" />
+
+  El escenario de carga modela **25 usuarios virtuales concurrentes** repartidos en dos grupos de hilos independientes:
+
+  1. **Grupo de Hilos `Alumnos`:** simula **20 usuarios** con un periodo de subida de **110 segundos** y **1 iteración**, tomando sus credenciales de `alumnos.csv` mediante un *CSV Data Set Config*. Cada alumno realiza `POST /api/v1/authentication/login` con autenticación básica HTTP (`etsiitApi`) en el **Gestor de Autorización HTTP**, captura el token JWT devuelto (`El token es:(.+)`) mediante un **Extractor de Expresiones Regulares** en la variable `${token}`, y consulta su ficha en `POST /api/v1/alumnos/alum/` enviando `email=${login}` junto con la cabecera `Authorization: Bearer ${token}`. Entre peticiones añadimos un **Temporizador Aleatorio Gaussiano** (**3000 ms** de retardo base y **1000 ms** de desviación) para reproducir pausas reales de navegación:
+
+  <img width="2098" height="1202" alt="Captura desde 2026-12-03 20-41-45" src="https://github.com/user-attachments/assets/5366edea-ceb5-46e7-a754-e06c827cab64" />
+  <img width="2098" height="1202" alt="Captura desde 2026-12-03 20-41-49" src="https://github.com/user-attachments/assets/fe2ccdcc-9008-4db4-b4cd-dbc9606880a4" />
+  <img width="2098" height="1202" alt="Captura desde 2026-12-03 20-42-25" src="https://github.com/user-attachments/assets/06909482-fbb7-4cc3-aa3a-ef350fb1cf40" />
+
+  2. **Grupo de Hilos `Administradores`:** simula **5 administradores** con un *Ramp-up* de **5 segundos** y **1 iteración**. Tras autenticarse leyendo `administradores.csv` contra `POST /api/v1/authentication/login` y extraer su JWT, cada administrador entra en un **Controlador de Bucle de 10 iteraciones** para lanzar consultas consecutivas a `POST /api/v1/alumnos/alum/` parametrizadas con los correos de `alumnos.csv`:
+
+  <img width="2098" height="1202" alt="Captura desde 2026-12-03 20-42-34" src="https://github.com/user-attachments/assets/7948ad8e-90c6-4a55-964b-1f7d640c73ce" />
+
+  #### Validación funcional y análisis de resultados
+
+  Para comprobar el correcto funcionamiento del flujo de autenticación y consulta antes de analizar las métricas globales, revisamos las peticiones en **Ver Resultados en Árbol**, verificando que todas las llamadas finalizan con código `200 OK`: tanto la emisión del token JWT en el inicio de sesión (`El token es:eyJ...`) como la recuperación del documento JSON completo del alumno en las peticiones posteriores:
+
+  <img width="2098" height="1202" alt="Captura desde 2026-12-03 20-44-46" src="https://github.com/user-attachments/assets/09a655cb-caea-43bd-9458-f26d9fe89f4f" />
+  <img width="2098" height="1202" alt="Captura desde 2026-12-03 20-45-13" src="https://github.com/user-attachments/assets/76f1e0e9-b954-49ae-b3e2-d851d7afc24e" />
+
+  Una vez completada la ejecución de los 25 hilos concurrentes, el **Informe Agregado** refleja una tasa de error del **0.00%** en las cuatro operaciones evaluadas (`Login Admin`, `Consultar Alumno (Admin)`, `Login Alumno` y `Recuperar datos alumno`). Al ejecutarse sobre la red privada virtual (`Host-Only`), los tiempos de respuesta son muy bajos: la media global se sitúa en **2 ms** y el 95 % de las consultas se resuelven en **5 ms o menos**, registrándose únicamente un pico puntual de **21 ms** en el primer inicio de sesión administrativo debido a la sobrecarga inicial de validación criptográfica y firma del token JWT. En conjunto, la API soporta sin saturarse la concurrencia planteada, alcanzando **12.6 peticiones/segundo** en las consultas en bucle de los administradores:
+
+  <img width="2098" height="1202" alt="Captura desde 2026-12-03 20-45-42" src="https://github.com/user-attachments/assets/f02d2990-bb43-498d-944f-13337151a712" />
+  <img width="2098" height="1202" alt="Captura desde 2026-12-03 20-45-47" src="https://github.com/user-attachments/assets/c4bdc6a8-012a-4326-ba85-d67107f74f45" />
+
+---
+
