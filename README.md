@@ -432,3 +432,76 @@ Una vez tenemos todo configurado, hemos probado que funcionara con `ansible -i h
 
   * **Reducción de la latencia típica (mediana):** la combinación de hilos asíncronos en `mpm_event` y la liberación rápida de conexiones (`KeepAliveTimeout 2`) reduce la mediana del tiempo de respuesta a menos de la mitad, pasando de **7 ms** a **3 ms** (con un mínimo de **0 ms** frente a los **2 ms** iniciales), lo que significa que más del 50 % de las peticiones se resuelven de forma prácticamente instantánea.
   * **Compromiso entre concurrencia y capacidad de CPU de la MV:** al elevar `MaxRequestWorkers` a **250** y mantener activo en segundo plano el demonio **PHP-FPM**, la máquina virtual acepta más hilos trabajando en paralelo bajo saturación extrema (`-c 200`), lo que introduce mayor contención de CPU en los picos (elevando el percentil 99 % de **22 ms** a **115 ms** y el tiempo máximo puntual de **131 ms** a **479 ms**) y sitúa el rendimiento medio sostenido en **21 384.78 req/s**. Esto demuestra que aumentar el número de hilos máximos mejora la respuesta mediana y evita rechazos de conexión, pero debe equilibrarse siempre con los núcleos virtuales asignados al servidor.
+
+---
+
+# Seminario: Introducción a la Administración de Servidores
+
+  ## Actividad 1: Búsqueda, clasificación y análisis de ofertas de empleo
+  
+  Para realizar la comparativa se han seleccionado dos ofertas de nivel **Junior (sin experiencia previa exigida)** con perfiles técnicos equivalentes orientados a la administración de sistemas Linux, automatización e infraestructura como código (IaC).
+  
+  ### 1. Oferta Nacional: *Automation Engineer Junior* (Logicalis Spain)
+  * **Ubicación y modalidad:** Madrid (100 % Teletrabajo).
+  * **Contrato y salario:** Indefinido | 30.000 € – 35.000 € brutos/año.
+  * **Tecnologías principales:** Linux, Ansible (AAP/AWX), Terraform, Python, Git, Rundeck/Jenkins, APIs REST; valorable Bash, Kubernetes/OpenShift y cloud (AWS, Azure, GCP).
+  * **Capturas de la oferta:**
+  
+  <img width="889" height="830" alt="Captura desde 2026-12-10 18-48-00" src="https://github.com/user-attachments/assets/ef301603-e965-4b20-9c09-a9fbf5ebbde3" />
+  <img width="889" height="830" alt="Captura desde 2026-12-10 18-48-26" src="https://github.com/user-attachments/assets/bd9233fc-40e0-4076-80c8-cc3b0568cc3f" />
+  <img width="889" height="830" alt="Captura desde 2026-12-10 18-48-32" src="https://github.com/user-attachments/assets/4780eff3-283b-4c9d-ab07-c24888aec1cc" />
+  
+  ### 2. Oferta Internacional: *Junior DevOps Engineer* (Crowder Consulting)
+  * **Ubicación y modalidad:** Birkenhead, Reino Unido (Trabajo híbrido).
+  * **Contrato y salario:** Indefinido (*Permanent*, 37,5 h/semana) | Desde £30.000 brutos/año (~35.000 €).
+  * **Tecnologías principales:** Infraestructura como Código (IaC), scripting (Python), control de versiones, CI/CD, monitorización de sistemas operativos y entornos cloud (AWS, Azure, GCP).
+  * **Capturas de la oferta:**
+
+  <img width="889" height="830" alt="Captura desde 2026-12-10 18-51-47" src="https://github.com/user-attachments/assets/fb9cdaf9-0b6d-4ea7-beb6-a84ee789670c" />
+  <img width="889" height="830" alt="Captura desde 2026-12-10 18-52-09" src="https://github.com/user-attachments/assets/606bc402-c165-4f87-ab9e-08326857a210" />
+  <img width="889" height="830" alt="Captura desde 2026-12-10 18-52-15" src="https://github.com/user-attachments/assets/7a1ef991-d30a-4f42-9a89-1a9492612549" />
+
+  ---
+  
+  ### Clasificación según los grupos empresariales del seminario
+  
+  Atendiendo a la división funcional expuesta en el seminario para departamentos de administración de sistemas:
+  
+  1. **Grupo de Administración de Virtualización y Contenedores (Perfil principal):** Ambas ofertas giran en torno al aprovisionamiento automatizado de infraestructura (Terraform / IaC), despliegue en nube pública (AWS, Azure, GCP) y orquestación de contenedores (Kubernetes, OpenShift).
+  2. **Grupo de Administración del Sistema Operativo (Perfil principal):** En los dos puestos se exige base en administración de sistemas Linux, automatización de tareas mediante *scripting* (Python, Bash) y monitorización de sistemas en producción.
+  3. **Grupo de Administración de Servidor de Aplicaciones (Perfil secundario):** Aparece de forma transversal mediante la gestión de flujos CI/CD, integración con APIs REST y nociones de bases de datos.
+  4. **Grupo de Administración de Almacenamiento (Storage):** No se requiere especialización dedicada a nivel de cabinas SAN/NAS en ninguno de los dos puestos, al delegarse el almacenamiento en proveedores cloud o equipos de infraestructura de nivel base.
+  
+  > **Nota estructural:** Se aprecia claramente la diferencia entre una gran consultora/integradora con áreas muy definidas (**Logicalis**, donde el puesto se integra en un equipo específico de Automatización que colabora con Arquitectura e Infraestructura) y una empresa de tamaño medio (**Crowder Consulting**), donde el rol adopta un enfoque más transversal ("navaja suiza") abarcando despliegue, monitorización y políticas de seguridad.
+  
+  ---
+  
+  ### Comparativa y reflexión
+  
+  | Criterio | Oferta Nacional (Logicalis Spain) | Oferta Internacional (Crowder Consulting - UK) |
+  | :--- | :--- | :--- |
+  | **Puesto** | Automation Engineer Junior | Junior DevOps Engineer |
+  | **Salario bruto anual** | 30.000 € – 35.000 € | Desde £30.000 (~35.000 € – 36.000 €) |
+  | **Modalidad** | 100 % Remoto | Híbrido (oficina + teletrabajo) |
+  | **Stack exigido** | Más concreto en herramientas (Ansible, AWX, Terraform, Rundeck) | Más conceptual y generalista (IaC, CI/CD, scripting, Cloud) |
+  | **Formación** | Plan de carrera y certificaciones adaptadas al puesto | Mentor asignado y formación interna para obtener certificaciones |
+  
+  **Reflexión:**
+  * **Similitud técnica:** El mercado nacional y el internacional convergen en el mismo perfil moderno de administración de sistemas: ya no se busca únicamente operar servidores manualmente, sino automatizar su ciclo de vida mediante código (Ansible, Terraform, Python) y buenas prácticas de control de versiones (Git), aplicando directamente los principios de automatización y reproducibilidad vistos en el seminario.
+  * **Acceso sin experiencia:** Ambas ofertas demuestran que la puerta de entrada para perfiles recién titulados pasa por demostrar una base sólida en Linux, *scripting* y fundamentos de redes/cloud, mientras que el dominio de plataformas corporativas específicas se adquiere dentro de la empresa.
+  * **Apuesta por las certificaciones:** Un punto muy positivo en ambos casos es que las propias empresas incluyen la financiación y preparación de certificaciones oficiales como parte del plan de incorporación.
+  
+  ---
+  
+  ## Actividad 2: Selección de certificaciones de interés
+  
+  Tras analizar el temario del seminario y los requisitos reales de las ofertas anteriores, las certificaciones más interesantes para complementar mi perfil como ingeniero informático son:
+  
+  1. **RHCSA (*Red Hat Certified System Administrator*):**
+     * **Por qué:** Es una de las certificaciones de administración Linux más demandadas y prácticas del mercado (examen 100 % basado en resolución de tareas reales en terminal). Además, conecta directamente con el ecosistema empresarial de Red Hat (Ansible Automation Platform y OpenShift) que aparece en ofertas como la de Logicalis.
+  2. **LFCS (*Linux Foundation Certified System Administrator*) o LPIC-1:**
+     * **Por qué:** Como alternativa independiente de la distribución, acredita conocimientos sólidos en administración de sistemas, redes, almacenamiento y seguridad en entornos Linux estándar.
+  3. **Certificación Cloud de nivel Associate (AWS Certified SysOps Administrator / Solutions Architect o Microsoft Azure Administrator AZ-104):**
+     * **Por qué:** Tanto en la oferta española como en la británica se menciona explícitamente el trabajo con **AWS, Azure y GCP**. Combinar una certificación de administración Linux (RHCSA/LFCS) con una de infraestructura en la nube cubre exactamente la intersección entre *Administración de SO* y *Virtualización/Cloud* que demanda el sector.
+  4. **CKA (*Certified Kubernetes Administrator*):**
+     * **Por qué:** A medio plazo, dado el peso creciente de los contenedores y plataformas como OpenShift frente a la virtualización tradicional, es la certificación de referencia para gestionar clústeres en producción.
