@@ -27,7 +27,7 @@
   
   <img width="2560" height="1329" alt="Captura desde 2026-09-24 21-13-53" src="https://github.com/user-attachments/assets/6fcc66d1-f8ce-4439-a957-77a12d3c167b" />
   
-  Una vez establecida nuestra estructura en las memorias de ambas máquinas virtuales, con la ayuda de un un arhivo de configuración de las redes de ambas máquinas, las hemos configurado de tal forma en la que ***Debian*** y ***Alma*** puedan comunicarse entre sí.
+  Una vez establecida nuestra estructura en las memorias de ambas máquinas virtuales, con la ayuda de un arhivo de configuración de las redes de ambas máquinas, las hemos configurado de tal forma en la que ***Debian*** y ***Alma*** puedan comunicarse entre sí.
   
   Para probarlo hemos hecho un test con el comando `ping`, probando así que se reciben señales de respuesta por parte de ambas máquinas:
   
@@ -115,9 +115,9 @@
 
   ## Lección 1
 
-  ### Simulación de desconexión y reconexión de una parte del **RAID0** en ***Debian***
+  ### Simulación de desconexión y reconexión de una parte del **RAID1** en ***Debian***
 
-  Esta prueba la hemos hecho para simular un accidente hardware que nos podría ocurrir en la vida real, el cual es que nos deje de funcionar uno de los discos de un **RAID0**. 
+  Esta prueba la hemos hecho para simular un accidente hardware que nos podría ocurrir en la vida real, el cual es que nos deje de funcionar uno de los discos de un **RAID1**. 
   
   Provocamos un fallo software en el disco `/dev/sdb2`, el cual pertenece a nuestro raid `md1`, con el comando `sudo mdadm --manage --set-faulty /dev/md1 /dev/sdb2`, y al revisar el archivo `/proc/mdstat` podemos comprobar que se nos ha desconectado del raid, por lo que nuestro disco ha quedado expuesto a que si hay otro fallo perdamos todos los datos permanentemente.
   
@@ -208,7 +208,7 @@
 
   A continuación, para controlar los puertos **SSH** y **HTTP** hemos añadido dos métricas:
   
-  Estado del servicio **SSH**: es del tipo comprobación sencilla con clave `net.wqztcp.service[ssh,,22022]`, dejando ese hueco libre para que se utilice la IP que tenemos por defecto en el host, y ponemos 22022 porque es el puerto que habíamos establecido como predeterminado para este servicio.
+  Estado del servicio **SSH**: es del tipo comprobación sencilla con clave `net.tcp.service[ssh,,22022]`, dejando ese hueco libre para que se utilice la IP que tenemos por defecto en el host, y ponemos 22022 porque es el puerto que habíamos establecido como predeterminado para este servicio.
   
   Estado del servicio **HTTP**: es del tipo comprobación sencilla y su clave es `net.tcp.service[http]`, y en este no cambiamos el puerto porque no lo habíamos tocado anteriormente.
 
@@ -255,14 +255,14 @@
 
   Para automatizar la revisión del estado de nuestros RAIDs sin depender de `cron`, se nos han dado tres ficheros llamados `mon_raid`, uno con extensión *.py*, otro con *.service*, y otro con *.timer*, los cuales he enviado a la máquina ***Debian*** haciendo uso del servicio `scp /ruta/local/archivo usuario@ip_remota:/ruta/destino/`.
   
-Una vez que ya tenemos los archivos en nuestra máquina ***Debian***, usando la herramienta `systemctl`, habilitamos primero nuestro `mon_raid.timer`, el cual es el trigger de `mon_raid.system`, con el comando `sudo systemctl enable mon_raid.timer`. Por último habilitamos y arrancamos nuestro sistema `mon_raid.system`, el cual nos ejecuta el fichero `mon_raid.py`, con los comandos `sudo systemctl enable mon_raid` y `sudo systemctl start mon_raid`.
+Una vez que ya tenemos los archivos en nuestra máquina ***Debian***, usando la herramienta `systemctl`, habilitamos primero nuestro `mon_raid.timer`, el cual es el trigger de `mon_raid.service`, con el comando `sudo systemctl enable mon_raid.timer`. Por último habilitamos y arrancamos nuestro sistema `mon_raid.service`, el cual nos ejecuta el fichero `mon_raid.py`, con los comandos `sudo systemctl enable mon_raid` y `sudo systemctl start mon_raid`.
 
-Ahora, para ver que todo está funcionando correctamente ejecutamos `sudo systemctl status mon_raid.timer` y `sudo systemctl status mon_raid.timer`, y después, para ver si se ha ejecutado nuestro servicio y sus salidas, ejecutamos `sudo journaltrl -u mon_raid`.
+Ahora, para ver que todo está funcionando correctamente ejecutamos `sudo systemctl status mon_raid.timer` y `sudo systemctl status mon_raid.service`, y después, para ver si se ha ejecutado nuestro servicio y sus salidas, ejecutamos `sudo journalctl -u mon_raid`.
 
 <img width="1920" height="969" alt="Captura desde 2026-11-05 16-07-25" src="https://github.com/user-attachments/assets/a27461af-9188-4fe6-9197-94d5f22fbc19" />
 <img width="1762" height="939" alt="Captura desde 2026-11-08 20-20-30" src="https://github.com/user-attachments/assets/acfac4b8-0a0e-4a04-a5b0-28dce0f5aacd" />
 
-A continuación, hemos instalado el servicio `ansible`, el cual sirve para ejecutar comandos en varias máquinas al mismo tiempo desde solamente una. Inmediatamente ejecutamos el comando `sudo ansible-config init >> /etc/ansible/ansible.conf` para poder modificar los parámetros del servicio a nuestro gusto dentro de su archivo de configuración.
+A continuación, hemos instalado el servicio `ansible`, el cual sirve para ejecutar comandos en varias máquinas al mismo tiempo desde solamente una. Inmediatamente ejecutamos el comando `sudo ansible-config init >> /etc/ansible/ansible.cfg` para poder modificar los parámetros del servicio a nuestro gusto dentro de su archivo de configuración.
 
 Después, hemos creado un fichero `hosts` con las IPs de las máquinas en las que queremos ejecutar los comandos, siendo estas IPs las de ***Debian*** y ***AlmaRaid***. Una vez que tenemos nuestro fichero, para que funcione el comando `ansible` hemos tenido que exportar desde la máquina ***Debian*** a si misma su clave pública de **SSH**, y la de ***AlmaRaid*** no ha hecho falta porque ya la habíamos exportado en una lección anterior.
 
